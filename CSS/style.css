@@ -1,0 +1,52 @@
+body {
+  background-color: #f7ecde;
+}
+.container h1 {
+  position: relative;
+  font-family: Pacifico, cursive;
+  font-size: 50px;
+  font-weight: 500;
+  line-height: 60px;
+}
+.container h1::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 25%;
+  left: 0;
+  bottom: 10px;
+  background-color: #fec260;
+  transition: height 350ms;
+  z-index: -1;
+}
+.container h1:hover::before {
+  height: 60%;
+}
+.bookmark-body {
+    border-width: 2px 0 2px 0;
+    border-style: dotted;
+    border-color: #352e28;
+}
+.bookmark-body h2 {
+  font-family: Righteous, cursive;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 30px;
+  background: linear-gradient(
+    90deg,
+    #3fa55b,
+    #59a657,
+    #7ea951,
+    #97aa4d,
+    #a3ab4c,
+    #b2ac49
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+button {
+    background-color: #D1512D !important;
+    
+}

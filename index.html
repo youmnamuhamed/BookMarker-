@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BookMark</title>
+    <link rel="stylesheet" href="./CSS/bootstrap.min.css" />
+    <link rel="stylesheet" href="./CSS/style.css" />
+    <link rel="stylesheet" href="./CSS/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Amatic+SC:wght@400;700&family=Arvo:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Amatic+SC:wght@400;700&family=Arvo:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Pacifico&family=Righteous&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div
+        class="d-flex flex-column align-items-center justify-content-center py-4"
+      >
+        <h1 class="position-relative">Bookmarker</h1>
+      </div>
+      <div
+        class="bookmark-body w-100 p-3 py-4 mt-5 d-flex flex-column justify-content-center align-items-center gap-4"
+      >
+        <h2 class="">
+          <i class="fa-solid fa-bookmark"></i> Bookmark your favorite sites
+          <i class="fa-solid fa-bookmark"></i>
+        </h2>
+
+        <div class="site-name w-100 d-flex flex-column justify-content-center">
+          <label for="bookmarkName" class="fw-bold py-2">
+            <i class="fa-solid fa-book-bookmark"></i> Site Name
+          </label>
+          <input
+            onkeyup="ValidateInputs() "
+            type="text"
+            class="form-control"
+            id="bookmarkName"
+            placeholder="Bookmark Name"
+          />
+        </div>
+        <div class="site-name w-100 d-flex flex-column justify-content-cente">
+          <label for="bookmarkURL" class="fw-bold py-2">
+            <i class="fa-solid fa-link"></i> Site URL</label
+          >
+          <input
+            onkeyup="ValidateInputs() "
+            type="url"
+            class="form-control"
+            id="bookmarkURL"
+            placeholder="Website URL"
+          />
+        </div>
+        <button
+          onclick="submitBookMark()"
+          type="button"
+          class="btn fw-bold text-white px-5"
+        >
+          Submit
+        </button>
+
+        <!-- Validation Modal -->
+        <div
+          class="modal fade"
+          id="Validation"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">
+                  <i
+                    class="fa-solid fa-circle fa-rotate-90"
+                    style="color: #f15f5d"
+                  ></i>
+                  <i
+                    class="fa-solid fa-circle fa-rotate-90"
+                    style="color: #febe2e"
+                  ></i>
+                  <i
+                    class="fa-solid fa-circle fa-rotate-90"
+                    style="color: #4db748"
+                  ></i>
+                </h5>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <p class="fw-bold">
+                  Site name or URL is not valid. Please follow the rules below:
+                </p>
+                <ul class="list-unstyled">
+                  <li>
+                    <i class="fa-regular fa-circle-right p-2 mx-3"></i>Site name
+                    must contain at least 3 characters
+                  </li>
+                  <li>
+                    <i class="fa-regular fa-circle-right p-2 mx-3"></i>Site URL must
+                    be a valid one
+                  </li>
+                </ul>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table class="table text-center align-middle mt-4">
+        <thead class="table-light">
+          <tr>
+            <th>Index</th>
+            <th>Website Name</th>
+            <th>Visit</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody id="BookMarkData">
+          <!-- <tr>
+              <td></td>
+              <td></td>
+              <td>
+                <div class="btn btn-success btn-sm">
+                  <i class="fa-solid fa-eye"></i> Visit
+                </div>
+              </td>
+              <td>
+                <button class="btn btn-danger btn-sm">
+                  <i class="fa-solid fa-trash"></i> Delete
+                </button>
+              </td>
+            </tr> -->
+        </tbody>
+      </table>
+    </div>
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
